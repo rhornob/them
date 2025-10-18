@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rheem Store Demo</title>
+    <title>Md Rahat Hasan | Shopify Developer</title>
     <style>
         * {
             margin: 0;
@@ -14,305 +14,224 @@
         }
 
         body {
-            background: #f5f5f5;
+            background: #f9fafd;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #d0f0ff;
+            text-align: center;
+            padding: 60px 0;
+            border-bottom: 2px solid #b0e0ff;
+        }
+
+        header h1 {
+            font-size: 44px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0077b6;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #055e8c;
         }
 
         .container {
             width: 90%;
             max-width: 1200px;
-            margin: auto;
-        }
-
-        /* Header */
-        header {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        header .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #ff6f61;
-            cursor: pointer;
-        }
-
-        header nav ul {
-            list-style: none;
-            display: flex;
-            gap: 25px;
-        }
-
-        header nav ul li a {
-            text-decoration: none;
-            color: #fff;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-
-        header nav ul li a:hover {
-            background: #ff6f61;
-        }
-
-        header .cart {
-            font-size: 20px;
-            cursor: pointer;
-            background: #ff6f61;
-            padding: 5px 15px;
-            border-radius: 5px;
-            transition: all 0.3s;
-        }
-
-        header .cart:hover {
-            background: #ff3b2e;
-        }
-
-        /* Hero/Banner */
-        .hero {
-            background: url('https://images.unsplash.com/photo-1504196606672-aef5c9cefc92?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200') no-repeat center center/cover;
-            height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-content {
-            text-align: center;
-            color: #fff;
-        }
-
-        .hero-content h1 {
-            font-size: 50px;
-            margin-bottom: 20px;
-            color: #ff6f61;
-            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-content p {
-            font-size: 20px;
-            margin-bottom: 20px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
-        }
-
-        .hero-content .btn {
-            padding: 14px 35px;
-            background: #ff6f61;
-            color: #fff;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 50px;
-            transition: all 0.3s;
-        }
-
-        .hero-content .btn:hover {
-            background: #ff3b2e;
-        }
-
-        /* Products Section */
-        .products {
-            padding: 60px 0;
-        }
-
-        .products h2 {
-            text-align: center;
-            margin-bottom: 50px;
-            font-size: 36px;
-            color: #1a1a1a;
-        }
-
-        .product-grid {
+            margin: 50px auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: 1fr 1fr;
             gap: 30px;
         }
 
-        .product-card {
-            background: linear-gradient(145deg, #ffecd2, #fcb69f);
-            padding: 20px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        @media(max-width:900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        section {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
 
-        .product-card img {
-            width: 100%;
-            border-radius: 15px;
+        section h2 {
+            color: #0077b6;
             margin-bottom: 15px;
+            border-left: 4px solid #00b4d8;
+            padding-left: 10px;
         }
 
-        .product-card h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #1a1a1a;
-        }
-
-        .product-card p {
-            font-size: 18px;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        .product-card button {
-            padding: 10px 25px;
-            border: none;
-            background: #ff6f61;
-            color: #fff;
-            cursor: pointer;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .product-card button:hover {
-            background: #ff3b2e;
-        }
-
-        /* Footer */
-        footer {
-            background: #1a1a1a;
-            color: #fff;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        footer a {
-            color: #ff6f61;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        footer a:hover {
-            color: #ff3b2e;
-        }
-
-        footer .socials {
-            margin-top: 10px;
+        p,
+        li {
             font-size: 16px;
+            color: #555;
         }
 
-        @media(max-width:768px) {
-            header .container {
-                flex-direction: column;
-            }
+        ul {
+            list-style: none;
+        }
 
-            header nav ul {
-                flex-direction: column;
-                gap: 10px;
-                margin-top: 10px;
-            }
+        ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
 
-            header .cart {
-                margin-top: 10px;
-            }
+        .profile {
+            text-align: center;
+            grid-column: 1 / -1;
+        }
 
-            .hero-content h1 {
-                font-size: 36px;
-            }
+        .profile img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #00b4d8;
+            margin-bottom: 20px;
+        }
 
-            .hero-content p {
-                font-size: 16px;
-            }
+        .skills li {
+            color: #0077b6;
+        }
 
-            .hero-content .btn {
-                padding: 12px 25px;
-            }
+        .project-card {
+            background: #e6f7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .contact a {
+            color: #0077b6;
+            text-decoration: none;
+            border-bottom: 1px dotted #0077b6;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+            color: #00b4d8;
+            border-bottom: 1px solid #00b4d8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #d0f0ff;
+            color: #333;
+            margin-top: 50px;
+            border-top: 1px solid #b0e0ff;
+        }
+
+        button {
+            background: #0077b6;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #00b4d8;
+            transform: translateY(-3px);
         }
     </style>
 </head>
 
 <body>
 
-    <!-- Header -->
     <header>
-        <div class="container">
-            <div class="logo">Rheem</div>
-            <nav>
-                <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">Shop</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Contact</a></li>
-                </ul>
-            </nav>
-            <div class="cart">🛒 0</div>
-        </div>
+        <h1>Md Rahat Hasan</h1>
+        <p>Professional Shopify Developer</p>
     </header>
 
-    <!-- Hero/Banner Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Exclusive Collection</h1>
-            <p>Shop the best products for your home</p>
-            <a href="#" class="btn">Shop Now</a>
-        </div>
-    </section>
+    <div class="container">
+        <section class="profile">
+            <img src="https://via.placeholder.com/160" alt="Profile Picture">
+            <p>Hi, I'm <strong>Md Rahat Hasan</strong>, a Shopify Developer from Bangladesh. I create modern,
+                responsive, and conversion-focused Shopify stores.</p>
+            <button>Contact Me</button>
+        </section>
 
-    <!-- Featured Products -->
-    <section class="products">
-        <div class="container">
-            <h2>Featured Products</h2>
-            <div class="product-grid">
+        <section>
+            <h2>Skills</h2>
+            <ul class="skills">
+                <li>HTML / CSS / Bootstrap</li>
+                <li>JavaScript</li>
+                <li>PHP</li>
+                <li>Shopify Liquid</li>
+                <li>Responsive Web Design</li>
+                <li>Theme Customization</li>
+            </ul>
+        </section>
 
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1588776814546-112d4d5b0f07?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
-                        alt="Leather Bag">
-                    <h3>Leather Bag</h3>
-                    <p>$59.99</p>
-                    <button>Add to Cart</button>
-                </div>
+        <section>
+            <h2>Experience</h2>
+            <p><strong>Shopify Developer</strong> (6 Months, Currently Employed)</p>
+            <ul>
+                <li>Customized Shopify themes using Liquid, HTML, CSS, JS.</li>
+                <li>Developed product pages, banners, and layouts.</li>
+                <li>Ensured full responsiveness across devices.</li>
+                <li>Assisted clients with store setup and uploads.</li>
+            </ul>
+        </section>
 
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1567016549244-c12211d9e9c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
-                        alt="Decorative Vase">
-                    <h3>Decorative Vase</h3>
-                    <p>$29.99</p>
-                    <button>Add to Cart</button>
-                </div>
+        <section>
+            <h2>Education</h2>
+            <p>Higher Secondary Certificate (HSC)</p>
+        </section>
 
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1606813907035-4f2a8e63ff8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
-                        alt="Modern Lamp">
-                    <h3>Modern Lamp</h3>
-                    <p>$49.99</p>
-                    <button>Add to Cart</button>
-                </div>
+        <section>
+            <h2>Languages</h2>
+            <ul>
+                <li>English — Professional Working Proficiency</li>
+                <li>Bangla — Native</li>
+            </ul>
+        </section>
 
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <img src="https://images.unsplash.com/photo-1598300053726-0cb54f0d6d3d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=400"
-                        alt="Cozy Chair">
-                    <h3>Cozy Chair</h3>
-                    <p>$39.99</p>
-                    <button>Add to Cart</button>
-                </div>
-
+        <section class="profile">
+            <h2>Projects</h2>
+            <div class="project-card">
+                <h3>Demo Shopify Store 1</h3>
+                <p>Responsive homepage, banners, and product showcase.</p>
             </div>
-        </div>
-    </section>
+            <div class="project-card">
+                <h3>Client Store Customization</h3>
+                <p>Theme modifications and layout adjustments to improve UX.</p>
+            </div>
+        </section>
 
-    <!-- Footer -->
+        <section>
+            <h2>Contact</h2>
+            <p>Email: <a href="mailto:rornob164@gmail.com">rornob164@gmail.com</a></p>
+            <p>Phone: <a href="tel:01575484076">01575484076</a></p>
+            <p>LinkedIn: <a href="#">linkedin.com/in/rahat-hasan</a></p>
+        </section>
+    </div>
+
     <footer>
-        <div class="container">
-            <p>&copy; 2025 Rheem Store. All rights reserved.</p>
-            <div class="socials">
-                <a href="#">Facebook</a> |
+        © 2025 Md Rahat Hasan | Modern & Fresh Portfolio
+    </footer>
+
+</body>
+
+</html>
